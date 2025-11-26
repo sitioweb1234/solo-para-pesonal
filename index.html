@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingreso Quanta Secure</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0b0f19, #1a2333);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      width: 350px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+    h2 { text-align: center; margin-bottom: 25px; }
+    label { display:block; margin-top: 15px; font-size: 14px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      font-size: 17px;
+      border: none;
+      border-radius: 10px;
+      background: #4c8bf5;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #76a7ff; }
+
+    .hidden { display: none; }
+
+    .alert {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255, 0, 0, 0.2);
+      border-left: 5px solid red;
+      border-radius: 10px;
+      font-size: 18px;
+      animation: fadeIn 1s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="loginBox">
+    <img src="kldnawdawd.jpg">
+<p style="text-align:center;font-size:15px;margin-bottom:20px;opacity:0.8;animation:pulse 2s infinite;">
+  ¿Querés ver cómo quedó el supuesto "creador de Quanta Computer"?<br>
+  <strong>Iniciá sesión acá para ver la imagen completa.</strong>
+</p>
+
+<div style="border:2px solid red; padding:10px; border-radius:10px; text-align:center; margin-bottom:20px;opacity:0.7; animation:blink 1s infinite;">
+  🔒 Contenido restringido — Acceso solo para personal autorizado
+</div>
+
+<style>
+@keyframes pulse {
+  0% {transform: scale(1);} 50% {transform: scale(1.03);} 100% {transform: scale(1);} }
+@keyframes blink {
+  0% {opacity:0.5;} 50% {opacity:1;} 100% {opacity:0.5;} }
+@keyframes glitch {
+  0% {clip-path: inset(0 0 0 0);} 
+  20% {clip-path: inset(10% 0 30% 0);} 
+  40% {clip-path: inset(40% 0 10% 0);} 
+  60% {clip-path: inset(20% 0 50% 0);} 
+  80% {clip-path: inset(30% 0 20% 0);} 
+  100% {clip-path: inset(0 0 0 0);} }
+</style>
+
+<h2>Portal Quanta Computer</h2>
+    <label>Email corporativo</label>
+    <input type="email" id="email" placeholder="example@quanta.com" />
+
+    <label>Contraseña</label>
+    <input type="password" id="pass" placeholder="••••••••" />
+
+    <button onclick="simulateLogin()">Iniciar sesión</button>
+  </div>
+
+  <div class="card hidden" id="loadingBox">
+    <h2>Verificando credenciales…</h2>
+    <p style="text-align:center; opacity:0.7;">Por favor espere</p>
+  </div>
+
+  <div class="card hidden" id="warningBox">
+    <div class="alert">
+      <strong>⚠️ SIMULACIÓN DE PHISHING</strong><br><br>
+      Acabas de ingresar tus datos en una página falsa.<br><br>
+      <strong>En la vida real te habrían robado la cuenta.</strong><br><br>
+      ✔ Nunca ingreses tu contraseña en enlaces enviados por mensaje.<br>
+      ✔ Verifica siempre la URL antes de iniciar sesión.<br>
+      ✔ Usa autenticación en dos pasos.<br><br>
+      «Si engañaron a Google y Facebook, también pueden engañarte a vos.»
+    </div>
+  </div>
+
+  <script>
+    function simulateLogin() {
+      const email = document.getElementById("email").value;
+      const pass = document.getElementById("pass").value;
+
+      if (!email || !pass) {
+        alert("Completa ambos campos.");
+        return;
+      }
+
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("loadingBox").classList.remove("hidden");
+
+      setTimeout(() => {
+        document.getElementById("loadingBox").classList.add("hidden");
+        document.getElementById("warningBox").classList.remove("hidden");
+      }, 2000);
+    }
+  // ---- EFECTO SONIDO CLICK ----
+const clickSound = new Audio('data:audio/mp3;base64,SUQzBAAAAAAAF1RTU0UAAAAPAAADTGF2ZjU2LjQxLjEwNAAAAAAAAAAAAAAA//tQxAADBQABAAABAAgAZGF0YQgAAAAA');
+
+function playClick(){ clickSound.play(); }
+
+// ---- EFECTO MATRIX ----
+function matrixRain(){
+  const c = document.createElement('canvas');
+  c.id = 'matrixCanvas';
+  c.style.position = 'fixed';
+  c.style.top = 0;
+  c.style.left = 0;
+  c.style.width = '100%';
+  c.style.height = '100%';
+  c.style.pointerEvents = 'none';
+  c.style.zIndex = 9999;
+  document.body.appendChild(c);
+
+  const ctx = c.getContext('2d');
+  c.width = innerWidth;
+  c.height = innerHeight;
+  const letters = '01';
+  const matrix = letters.split('');
+  const fontSize = 14;
+  const columns = c.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function draw(){
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle = '#0f0';
+    ctx.font = fontSize + 'px monospace';
+    for(let i=0;i<drops.length;i++){
+      const text = matrix[Math.floor(Math.random()*matrix.length)];
+      ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+      if(drops[i]*fontSize > c.height && Math.random()>0.95) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  setInterval(draw, 50);
+}
+
+// ---- EFECTO DE PANTALLA HACKEADA ----
+function hackedAnimation(){
+  const overlay = document.createElement('div');
+  overlay.style.position = 'fixed';
+  overlay.style.top = 0;
+  overlay.style.left = 0;
+  overlay.style.width = '100%';
+  overlay.style.height = '100%';
+  overlay.style.background = 'rgba(255,0,0,0.15)';
+  overlay.style.backdropFilter = 'blur(3px)';
+  overlay.style.color = 'white';
+  overlay.style.fontSize = '40px';
+  overlay.style.display = 'flex';
+  overlay.style.justifyContent = 'center';
+  overlay.style.alignItems = 'center';
+  overlay.style.zIndex = 9998;
+  overlay.style.animation = 'shake 0.3s infinite';
+  overlay.innerText = '⚠ SISTEMA INTERVENIDO ⚠';
+
+  document.body.appendChild(overlay);
+}
+
+// ---- ANIMACIÓN SHAKE ----
+const shakeStyle = document.createElement('style');
+shakeStyle.innerHTML = `@keyframes shake {0%{transform:translate(0,0);}25%{transform:translate(3px,-3px);}50%{transform:translate(-3px,2px);}75%{transform:translate(4px,4px);}100%{transform:translate(0,0);}}`;
+document.head.appendChild(shakeStyle);
+
+// ---- TIMER FALSO ----
+function fakeTimer(){
+  const t = document.createElement('div');
+  t.style.position='fixed';
+  t.style.bottom='20px';
+  t.style.right='20px';
+  t.style.padding='15px 25px';
+  t.style.background='rgba(0,0,0,0.7)';
+  t.style.border='1px solid lime';
+  t.style.color='lime';
+  t.style.fontFamily='monospace';
+  t.style.zIndex=9999;
+  let sec = 10;
+  t.innerText = 'Sesión expira en: ' + sec;
+  document.body.appendChild(t);
+  const interval = setInterval(()=>{
+    sec--;
+    t.innerText = 'Sesión expira en: ' + sec;
+    if(sec===0){ clearInterval(interval); t.innerText='Sesión expirada'; }
+  },1000);
+}
+
+// ---- ACTIVAR TODO CUANDO APARECE EL AVISO ----
+const originalShowWarning = simulateLogin;
+simulateLogin = function(){
+  playClick();
+  originalShowWarning();
+  setTimeout(()=>{ matrixRain(); hackedAnimation(); fakeTimer(); }, 2200);
+};
+
+// ---- EFECTO DE PARPADEO MÁS FUERTE ----
+simBanner.style.animation = 'blinkStrong 0.7s infinite';
+
+// ---- CAMBIO DE COLOR ROJO ↔ AMARILLO ----
+let toggleColor = true;
+setInterval(()=>{
+  if(toggleColor){
+    simBanner.style.background = 'rgba(255,255,0,0.25)';
+    simBanner.style.color = 'yellow';
+    simBanner.style.borderColor = 'yellow';
+  } else {
+    simBanner.style.background = 'rgba(255,0,0,0.25)';
+    simBanner.style.color = 'red';
+    simBanner.style.borderColor = 'red';
+  }
+  toggleColor = !toggleColor;
+}, 2000);
+
+// ---- ALARMA SUAVE ----
+const alarm = new Audio('data:audio/mp3;base64,SUQzAwAAAAAAF1RTU0UAAAAPAAADTGF2ZjU2LjQxLjEwNAAAAAAAAAAAAAAA//uQZAAAAAADhQEAwAABAgAAAEU4AABEVGVzdAAA');
+function playAlarm(){ alarm.volume = 0.25; alarm.play(); }
+
+// Activar alarma cuando aparece el cartel
+toggleColor = true;
+setTimeout(()=>{ playAlarm(); }, 2200);
+
+// ---- LOOP DE ALARMA ----
+alarm.loop = true;
+
+// ---- EFECTO DE TEMBLOR DEL CARTEL ----
+simBanner.style.animation = 'blinkStrong 0.7s infinite, shake 0.15s infinite';
+
+// ---- EFECTO TIPO CONSOLA (TEXTO QUE SE ESCRIBE) ----
+function typeWriter(element, text, speed){
+  let i = 0;
+  function typing(){
+    if(i < text.length){
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  element.innerHTML = '';
+  typing();
+}
+
+// Reescribimos el texto al mostrar el cartel
+typeWriter(simBanner, '⚠ SIMULACIÓN DE PHISHING — NO INGRESES DATOS REALES ⚠', 30);
+
+</script>
+
+<!-- CARTEL FIJO DE SIMULACIÓN (SE OCULTA SOLO EN LOGIN) -->
+<div id="simBanner" style="position:fixed; bottom:10px; left:10px; padding:12px 20px; background:rgba(255,0,0,0.25); color:red; font-weight:bold; border:2px solid red; border-radius:10px; z-index:99999; backdrop-filter:blur(4px); display:none; animation:blink 1s infinite;">
+  ⚠ SIMULACIÓN DE PHISHING — NO INGRESES DATOS REALES ⚠
+</div>
+
+<script>
+// MOSTRAR CARTEL DESPUÉS DEL CLICK — SIEMPRE ENCIMA
+const simBanner = document.getElementById("simBanner");
+
+function showSimBanner(){
+  simBanner.style.display = 'block';
+}
+
+// EDITAR FUNCIÓN FINAL PARA QUE APAREZCA SÍ O SÍ
+const realSimulate = simulateLogin;
+simulateLogin = function(){
+  realSimulate();
+  setTimeout(()=>{
+    showSimBanner();
+  }, 2100);
+};
+</script>
+
+</body>
+</html>
